@@ -2159,3 +2159,6 @@ button:focus-visible,
   user-select: none;
   white-space: nowrap;
 }
+
+.grid-row.row-warn { border-left: 3px solid #ffb800 !important; background: rgba(255, 184, 0, 0.05); }
+

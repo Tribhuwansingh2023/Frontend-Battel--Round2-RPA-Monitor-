@@ -19,6 +19,9 @@ const EXAMPLES = [
 
 export default function Toolbar({ engine, tick, searchRef }) {
   const [query, setQuery] = useState(engine.search || "");
+  useEffect(() => {
+    if (engine.search !== query) setQuery(engine.search || "");
+  }, [engine.search, tick]);
   const [caret, setCaret] = useState(0);
   const [open, setOpen] = useState(false);            // history/named-saves popover
   const [helpOpen, setHelpOpen] = useState(false);

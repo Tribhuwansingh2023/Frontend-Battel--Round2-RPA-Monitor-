@@ -465,11 +465,12 @@ export default function VirtualGrid({ engine, tick, onRowSelect, selectedId }) {
                       : "flash-warn"
                   : "";
                 const isFailed = row.project_status === "Failed";
+                const isWarn = row.roi_percent < 0;
                 const isSel = selectedId === row.project_id;
                 return (
                   <div
                     key={row.project_id}
-                    className={`grid-row ${flashClass} ${isFailed ? "row-failed" : ""} ${isSel ? "row-selected" : ""}`}
+                    className={`grid-row ${flashClass} ${isFailed ? "row-failed" : ""} ${isWarn && !isFailed ? "row-warn" : ""} ${isSel ? "row-selected" : ""}`}
                     style={{ height: ROW_HEIGHT, width: totalWidth }}
                     role="row"
                     tabIndex={0}

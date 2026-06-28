@@ -14,7 +14,9 @@ export const SNAPSHOT_HEADERS = [
 ];
 
 function escape(val) {
-  const str = val === null || val === undefined ? "" : String(val);
+  if (val === null || val === undefined) return "";
+  let str = String(val);
+  if (/^[=+\-@]/.test(str)) str = "\t" + str;
   if (str.indexOf(",") !== -1 || str.indexOf('"') !== -1 || str.indexOf("\n") !== -1) {
     return '"' + str.replace(/"/g, '""') + '"';
   }

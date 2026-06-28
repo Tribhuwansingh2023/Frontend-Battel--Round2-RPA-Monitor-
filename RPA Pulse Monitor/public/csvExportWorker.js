@@ -47,8 +47,9 @@ function fmtValue(kind, raw, formatted) {
   }
 }
 function escape(v) {
-  if (v == null) return "";
-  const s = String(v);
+  if (v == null || v === undefined) return "";
+  let s = String(v);
+  if (/^[=+\-@]/.test(s)) s = "\t" + s;
   if (s.indexOf(",") !== -1 || s.indexOf('"') !== -1 || s.indexOf("\n") !== -1) {
     return '"' + s.replace(/"/g, '""') + '"';
   }
