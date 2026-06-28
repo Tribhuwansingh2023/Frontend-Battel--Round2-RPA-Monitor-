@@ -1,0 +1,14 @@
+# Environment Variables
+.env
+.env.*
+
+# Dependencies
+node_modules
+dist
+build
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.log
