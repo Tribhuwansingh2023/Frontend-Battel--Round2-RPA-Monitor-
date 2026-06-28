@@ -15,12 +15,29 @@ export const SNAPSHOT_HEADERS = [
 
 function escape(val) {
   if (val === null || val === undefined) return "";
-  let str = String(val);
-  if (/^[=+\-@]/.test(str)) str = "\t" + str;
-  if (str.indexOf(",") !== -1 || str.indexOf('"') !== -1 || str.indexOf("\n") !== -1) {
-    return '"' + str.replace(/"/g, '""') + '"';
+  const str = String(val);
+  
+  // CSV INJECTION PREVENTION
+  // Prefix dangerous Excel/Sheets formula starters with tab character
+  // This neutralizes =SUM(), +cmd, -cmd, @SUM() execution in Excel
+  let safe = str;
+  if (str.length > 0 && (
+    str[0] === "=" ||
+    str[0] === "+" ||
+    str[0] === "-" ||
+    str[0] === "@" ||
+    str[0] === "\t" ||
+    str[0] === "\r"
+  )) {
+    safe = "\t" + str;
   }
-  return str;
+  
+  // Standard CSV escaping
+  if (safe.includes(",") || safe.includes('"') || 
+      safe.includes("\n") || safe.includes("\r")) {
+    return '"' + safe.replace(/"/g, '""') + '"';
+  }
+  return safe;
 }
 
 function rawValue(row, key) {
@@ -71,7 +88,8 @@ export function buildAndDownloadSnapshot(engine) {
           }
           lines[i + 1] = out.join(",");
         }
-        const csv = lines.join("\n");
+        const BOM = "\uFEFF";
+        const csv = BOM + lines.join("\n");
 
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
